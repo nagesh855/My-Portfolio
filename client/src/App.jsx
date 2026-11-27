@@ -33,6 +33,26 @@ function App() {
   const [viewerCount, setViewerCount] = useState(1);
   const [toasts, setToasts] = useState([]);
 
+  // Mobile navigation drawer toggle
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  // Close mobile drawer when route changes
+  useEffect(() => {
+    setMobileMenuOpen(false);
+  }, [location]);
+
+  // Lock background scroll when mobile drawer is open
+  useEffect(() => {
+    if (mobileMenuOpen) {
+      document.body.classList.add('mobile-nav-active');
+    } else {
+      document.body.classList.remove('mobile-nav-active');
+    }
+    return () => {
+      document.body.classList.remove('mobile-nav-active');
+    };
+  }, [mobileMenuOpen]);
+
   useEffect(() => {
     const s = io(SOCKET_SERVER_URL, {
       transports: ['websocket', 'polling'],
@@ -96,12 +116,17 @@ function App() {
       {/* Navigation Header */}
       <header className="navbar">
         <div className="container navbar-inner">
-          <Link to="/" className="brand" aria-label="Samardi Nageswararao Portfolio Home">
-            <span>Samardi Nageswararao</span>
+          <Link
+            to="/"
+            className="brand"
+            aria-label="Samardi Nageswararao Portfolio Home"
+            onClick={() => setMobileMenuOpen(false)}
+          >
+            <span className="brand-text">Samardi Nageswararao</span>
             <span className="brand-badge">MERN</span>
           </Link>
 
-          <nav aria-label="Main Navigation">
+          <nav className="desktop-nav" aria-label="Main Navigation">
             <ul className="nav-links">
               <li>
                 <a href="/#about" className="nav-link">
@@ -140,7 +165,111 @@ function App() {
             >
               {theme === 'light' ? '🌙' : '☀️'}
             </button>
+
+            {/* Mobile Navigation Toggle Button */}
+            <button
+              type="button"
+              className={`mobile-nav-toggle ${mobileMenuOpen ? 'active' : ''}`}
+              onClick={() => setMobileMenuOpen((prev) => !prev)}
+              aria-label={mobileMenuOpen ? 'Close mobile menu' : 'Open mobile menu'}
+              aria-expanded={mobileMenuOpen}
+              aria-controls="mobileNavigationDrawer"
+            >
+              <span className="hamburger-line" />
+              <span className="hamburger-line" />
+              <span className="hamburger-line" />
+            </button>
           </div>
+        </div>
+
+        {/* Mobile Navigation Drawer & Backdrop */}
+        {mobileMenuOpen && (
+          <div
+            className="mobile-nav-backdrop"
+            onClick={() => setMobileMenuOpen(false)}
+            aria-hidden="true"
+          />
+        )}
+
+        <div
+          id="mobileNavigationDrawer"
+          className={`mobile-nav-drawer ${mobileMenuOpen ? 'open' : ''}`}
+          aria-hidden={!mobileMenuOpen}
+        >
+          <div className="mobile-nav-header">
+            <span className="mobile-nav-title">Navigation</span>
+            <button
+              type="button"
+              className="mobile-nav-close"
+              onClick={() => setMobileMenuOpen(false)}
+              aria-label="Close menu"
+            >
+              ✕
+            </button>
+          </div>
+          <ul className="mobile-nav-list">
+            <li>
+              <a
+                href="/#about"
+                className="mobile-nav-item"
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                <span className="mobile-nav-icon">👤</span>
+                <span>About</span>
+              </a>
+            </li>
+            <li>
+              <a
+                href="/#projects"
+                className="mobile-nav-item"
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                <span className="mobile-nav-icon">🚀</span>
+                <span>Projects</span>
+              </a>
+            </li>
+            <li>
+              <a
+                href="/#skills"
+                className="mobile-nav-item"
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                <span className="mobile-nav-icon">⚡</span>
+                <span>Skills & Education</span>
+              </a>
+            </li>
+            <li>
+              <a
+                href="/#credentials"
+                className="mobile-nav-item"
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                <span className="mobile-nav-icon">📜</span>
+                <span>Credentials</span>
+              </a>
+            </li>
+            <li>
+              <a
+                href="/#guestbook"
+                className="mobile-nav-item"
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                <span className="mobile-nav-icon">💬</span>
+                <span>Guestbook</span>
+              </a>
+            </li>
+            <li className="mobile-nav-divider" />
+            <li>
+              <Link
+                to="/admin"
+                className="mobile-nav-item"
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                <span className="mobile-nav-icon">⚙️</span>
+                <span>Admin Dashboard</span>
+              </Link>
+            </li>
+          </ul>
         </div>
       </header>
 

@@ -244,7 +244,7 @@ const AdminDashboard = () => {
         </h2>
 
         <form onSubmit={handleSaveProject}>
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px' }}>
+          <div className="admin-form-row">
             <div className="form-group">
               <label className="form-label">Project Title *</label>
               <input
@@ -269,7 +269,7 @@ const AdminDashboard = () => {
             </div>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px' }}>
+          <div className="admin-form-row">
             <div className="form-group">
               <label className="form-label">Type</label>
               <input
@@ -315,7 +315,7 @@ const AdminDashboard = () => {
             />
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px' }}>
+          <div className="admin-form-row">
             <div className="form-group">
               <label className="form-label">Source Code URL</label>
               <input
