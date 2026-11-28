@@ -4,7 +4,7 @@
 
 ---
 
-## 📋 Owner Information (Section 1)
+## 📋 Owner Information Section 1
 - **Name**: Samardi Nageswararao
 - **Handle**: `@nagesh`
 - **Role**: Full-Stack Developer (MERN)
